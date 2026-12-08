@@ -7,11 +7,19 @@ function sfx_play(name) {
 
 // 집게 위치 : 1 고양이 / 2 토끼 / 3 곰 / 4 출발
 let claw_pos = 4;
+
 // 0 아직 안 누름, 1 이미 누름
 let drop_state = 0;
 
+// 뽑기 진행 중 조작 방지
+function is_locked() {
+  return drop_state == 1 ||
+    $(".lock").css("visibility") == "visible";
+}
+
 function claw_move() {
   sfx_play("move");
+
   // 이전 장면 다 지우기
   $(".world").removeClass("play-cat play-rabbit play-bear on-cat on-rabbit on-bear");
   drop_state = 0;
@@ -32,60 +40,90 @@ function claw_move() {
 
 // 지금 집게 위치에서 내리기
 function claw_drop() {
-  if (drop_state == 1) {
+  if (is_locked()) {
     return;
   }
+
   if (claw_pos == 1) {
+    drop_state = 1;
     $(".world").removeClass("on-cat");
     $(".world").addClass("play-cat");
-    drop_state = 1;
   } else if (claw_pos == 2) {
+    drop_state = 1;
     $(".world").removeClass("on-rabbit");
     $(".world").addClass("play-rabbit");
-    drop_state = 1;
   } else if (claw_pos == 3) {
+    drop_state = 1;
     $(".world").removeClass("on-bear");
     $(".world").addClass("play-bear");
-    drop_state = 1;
   }
 }
 
 // 인형에 마우스 올리면 집게가 따라옴
 $(".cat").on("mouseenter", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 1) {
     claw_pos = 1;
     claw_move();
   }
 });
+
 $(".rabbit").on("mouseenter", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 2) {
     claw_pos = 2;
     claw_move();
   }
 });
+
 $(".bear").on("mouseenter", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 3) {
     claw_pos = 3;
     claw_move();
   }
 });
 
-// 인형 누르면 바로 내려옴 (터치 화면은 마우스 올리기가 없어서 위치도 같이 맞춤)
+// 인형 누르면 바로 내려옴
+// 터치 화면은 마우스 올리기가 없어서 위치도 같이 맞춤
 $(".cat").on("click", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 1) {
     claw_pos = 1;
     claw_move();
   }
   claw_drop();
 });
+
 $(".rabbit").on("click", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 2) {
     claw_pos = 2;
     claw_move();
   }
   claw_drop();
 });
+
 $(".bear").on("click", function () {
+  if (is_locked()) {
+    return;
+  }
+
   if (claw_pos != 3) {
     claw_pos = 3;
     claw_move();
@@ -95,9 +133,10 @@ $(".bear").on("click", function () {
 
 // 조작부 버튼 : 왼쪽 / 오른쪽 / 내리기
 $(".btn-left").on("click", function () {
-  if ($(".lock").css("visibility") == "visible") {
+  if (is_locked()) {
     return;
   }
+
   if (claw_pos == 4) {
     claw_pos = 3;
   } else if (claw_pos > 1) {
@@ -105,36 +144,46 @@ $(".btn-left").on("click", function () {
   }
   claw_move();
 });
+
 $(".btn-right").on("click", function () {
-  if ($(".lock").css("visibility") == "visible") {
+  if (is_locked()) {
     return;
   }
+
   if (claw_pos < 3) {
     claw_pos = claw_pos + 1;
   }
   claw_move();
 });
+
 $(".btn-drop").on("click", function () {
-  if ($(".lock").css("visibility") == "visible") {
+  if (is_locked()) {
     return;
   }
+
   claw_drop();
 });
 
-// 창 크기에 맞춰 포스터 크기 맞추기 (세로 탭, 메뉴 막대 있어도 잘리지 않게)
+// 창 크기에 맞춰 포스터 크기 맞추기
+// 세로 탭, 메뉴 막대 있어도 잘리지 않게
 function poster_fit() {
   let w = $(window).width() / 1512;
   let h = $(window).height() / 945;
   let s = w;
+
   if (h < w) {
     s = h;
   }
+
   $(".poster").css("zoom", s);
+
   // 남는 위아래 공간은 반씩 나눠서 가운데로
   let top = ($(window).height() - 945 * s) / 2 / s;
   $(".poster").css("margin-top", top + "px");
 }
+
 poster_fit();
+
 $(window).on("resize", function () {
   poster_fit();
 });
@@ -152,6 +201,10 @@ $(".cue").on("animationstart", function () {
 
 // 버튼 딸깍
 $(".btn-move, .btn-drop").on("mousedown", function () {
+  if (is_locked()) {
+    return;
+  }
+
   sfx_play("click");
 });
 
