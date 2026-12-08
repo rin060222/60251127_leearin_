@@ -1058,7 +1058,7 @@ body {
 .on-cat .c-eyes-smile { opacity: 1; }
 .on-cat .cat .bob { animation: hop 0.5s 0.35s; }
 
-.on-rabbit .r-head-box { animation: r-tilt 0.9s 0.35s ease-in-out; }
+.on-rabbit:not(.play-rabbit) .rabbit .bob { animation: r-hop-two 0.9s 0.35s ease-in-out; }
 
 .on-cat .item-cat,
 .on-rabbit .item-rabbit,
@@ -1967,11 +1967,10 @@ body {
   0%, 93%, 100% { opacity: 0; }
   94.5%, 97% { opacity: 1; }
 }
-/* 집게 오면 고개 갸웃 */
-@keyframes r-tilt {
-  0%, 100% { transform: none; }
-  35% { transform: rotate(-7deg); }
-  70% { transform: rotate(-5deg); }
+/* 집게 오면 제자리에서 두 번 점프 */
+@keyframes r-hop-two {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-16px); }
 }
 
 /* ================================
