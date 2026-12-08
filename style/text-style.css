@@ -1,0 +1,324 @@
+/* ===== 포스터 정보 텍스트 ===== */
+.info-left {
+  position: absolute;
+  left: 130px;
+  top: 110px;
+  width: 350px;
+  z-index: 1;
+}
+.eyebrow {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: #F4A7C0;
+}
+.main-title {
+  margin-top: 14px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #F7EFF2;
+}
+.main-copy {
+  margin-top: 16px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: #F4A7C0;
+}
+.desc {
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #EBDDE3;
+}
+.desc-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #B9A9B1;
+}
+.info-table {
+  margin-top: 30px;
+  border-top: 1px solid rgba(244, 167, 192, 0.35);
+}
+.info-row {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(244, 167, 192, 0.2);
+}
+.info-k {
+  width: 64px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: #F4A7C0;
+}
+.info-v {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #F7EFF2;
+}
+.reserve {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 9px 18px;
+  border: 1.5px solid #F4A7C0;
+  border-radius: 999px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #F4A7C0;
+  animation: reserve-glow 1.6s ease-in-out infinite;
+}
+
+/* 라인업 */
+.info-right {
+  position: absolute;
+  left: 1072px;
+  top: 230px;
+  width: 250px;
+  z-index: 1;
+}
+.item {
+  padding: 14px 0 14px 0;
+  border-bottom: 1px solid rgba(244, 167, 192, 0.2);
+  border-left: 3px solid rgba(244, 167, 192, 0);
+  transition: padding 0.3s, background 0.3s, border-color 0.3s;
+}
+.info-right .eyebrow { margin-bottom: 6px; }
+.item-name {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #F7EFF2;
+}
+.item-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #CDBFC6;
+}
+.item-price {
+  margin-top: 6px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #F4A7C0;
+}
+.item-hint {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #9C8C94;
+}
+
+/* 하단 주최 / 문의 */
+.info-bottom-l,
+.info-bottom-r {
+  position: absolute;
+  top: 904px;
+  z-index: 1;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #A898A0;
+}
+.info-bottom-l { left: 130px; }
+.info-bottom-r {
+  right: 130px;
+  text-align: right;
+}
+
+@keyframes reserve-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(244, 167, 192, 0); }
+  50% { box-shadow: 0 0 16px rgba(244, 167, 192, 0.7); }
+}
+
+/* ===== 토끼 사건 끝 : 문구 + 초대장 ===== */
+.gameover,
+.cat-over,
+.bear-over {
+  position: absolute;
+  left: 0;
+  top: 200px;
+  width: 1512px;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+.go-1,
+.cgo-1,
+.bgo-1 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 84px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #F4A7C0;
+  text-shadow: 0 0 24px rgba(244, 167, 192, 0.55);
+  opacity: 0;
+}
+.go-2,
+.cgo-2,
+.bgo-2 {
+  margin-top: 22px;
+  font-size: 20px;
+  color: #F7EFF2;
+  opacity: 0;
+}
+
+/* 초대장 카드 뒤집기 (perspective + preserve-3d) */
+.invite {
+  position: absolute;
+  left: 566px;
+  top: 420px;
+  width: 380px;
+  height: 230px;
+  z-index: 11;
+  perspective: 1200px;
+  opacity: 0;
+  pointer-events: none;
+}
+.invite-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.front {
+  background: linear-gradient(135deg, #F4B9CB, #D9819E);
+  border: 3px solid #1E1A1D;
+  box-shadow: 0 0 0 6px #F7EFF2, 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.back {
+  background: #FBF4F6;
+  border: 3px solid #1E1A1D;
+  box-shadow: 0 0 0 6px #F4A7C0, 0 20px 50px rgba(0, 0, 0, 0.5);
+  transform: rotateY(180deg);
+}
+.card-logo {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.12em;
+  color: #1E1A1D;
+}
+.card-heart {
+  margin-top: 6px;
+  font-size: 34px;
+  color: #F7EFF2;
+}
+.card-small {
+  margin-top: 6px;
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #1E1A1D;
+}
+.card-eyebrow {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: #C2416C;
+}
+.card-title {
+  margin: 8px 0 12px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  color: #1E1A1D;
+}
+.card-info {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3A3237;
+}
+.card-code {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 1.5px dashed #C2416C;
+  border-radius: 8px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  color: #C2416C;
+}
+
+/* 고양이 엔딩 : NOIR 상품 카드 (돌면서 등장) */
+.noir,
+.zippy {
+  position: absolute;
+  left: 566px;
+  top: 420px;
+  width: 380px;
+  height: 230px;
+  z-index: 11;
+  perspective: 1200px;
+  opacity: 0;
+  pointer-events: none;
+}
+.noir-card {
+  width: 100%;
+  height: 100%;
+  border: 3px solid #F4A7C0;
+  border-radius: 18px;
+  background: #1E1A1D;
+  box-shadow: 0 0 0 6px #1E1A1D, 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.noir-title {
+  margin: 6px 0 10px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 44px;
+  letter-spacing: 0.18em;
+  color: #F7EFF2;
+}
+.noir-info {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #E9DCE1;
+}
+.c-dim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1512px;
+  height: 945px;
+  z-index: 9;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 8, 16, 0.55), rgba(10, 4, 8, 0.85));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 곰 엔딩은 암전 위 */
+.bear-over { z-index: 22; }
+.zippy { z-index: 23; }
